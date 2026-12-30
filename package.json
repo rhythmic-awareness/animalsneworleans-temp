@@ -1,0 +1,1 @@
+{"name":"business-cooperation-animals-site","private":true,"version":"0.3.0","type":"module","scripts":{"build":"node build.mjs","test":"node test.mjs","dev":"python3 -m http.server 8000 --directory public"},"engines":{"node":">=18"}}

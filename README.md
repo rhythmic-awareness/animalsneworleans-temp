@@ -1,3 +1,7 @@
-# Temporary landing page for animalsneworleans.com
+# ANIMALS New Orleans
 
-This is a temporary static landing page for animalsneworleans.com. It shows the ANIMALS logo, an embedded Vimeo player for the film, and a short note to favorite the page for upcoming documentary and merchandise news.
+Seven-page static website for [ANIMALS New Orleans](https://www.animalsneworleans.com/).
+
+Build with Node.js: npm run build; npm test. To serve the build locally, run npm run dev and open http://localhost:8000. Vercel builds from the repository root and serves public/.
+
+Version 0.3 includes the original ANIMALS logo, indexable story text, sitemap, robots.txt, and placeholders for forthcoming film and gallery material. Website and artwork all rights reserved by their respective owners. The previous holding page is preserved under legacy-holding/ and in Git history.
