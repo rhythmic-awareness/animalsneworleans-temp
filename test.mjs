@@ -93,3 +93,11 @@ assert.equal(story.match(/”/g).length,1);
 assert.ok(!story.includes('10-year anniversary recut'));
 assert.ok(!story.includes('Current version of the film'));
 console.log('Film quotation boundary checks passed; original story text and paragraph count preserved.');
+
+assert.ok(home.includes('src="/assets/animals-white-shoe.jpg"'));
+assert.ok(home.includes('class="frame film-photo-frame"'));
+assert.ok(!home.includes('FILM STILL TO COME'));
+assert.ok(!home.includes('STILL PENDING'));
+assert.ok(home.includes('Click here to watch the movie'));
+assert.equal(fs.statSync('public/assets/animals-white-shoe.jpg').size,2460577);
+console.log('Homepage film-frame photo and watch link checks passed.');

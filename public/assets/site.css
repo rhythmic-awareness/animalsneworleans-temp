@@ -20,3 +20,6 @@ footer{display:grid;grid-template-columns:1fr auto;gap:.5rem;border-top:2px soli
 
 /* v0.5 — authentic store imagery and original podcast logo. */
 .product-frame{aspect-ratio:1;min-height:0;background:var(--paper,#f7f1e3);padding:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}.product-frame img{display:block;width:100%;height:100%;object-fit:contain}.product-frame::before,.product-frame::after{pointer-events:none;z-index:1}.product-frame:hover{border-color:var(--red)}.record .record-label{width:76px;height:76px;padding:0;display:grid;place-items:center;border-radius:50%;box-sizing:border-box}.record-label img{width:86%;height:auto;display:block}.recut-note{margin-top:1.25rem;font-weight:700}
+
+/* The original white shoe photo fills the watch frame without cropping. */
+.film-photo-frame img{width:100%;height:100%;object-fit:contain;display:block}.film-photo-frame::before,.film-photo-frame::after{z-index:1;pointer-events:none}
