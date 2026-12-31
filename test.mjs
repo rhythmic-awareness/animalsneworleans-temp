@@ -160,4 +160,5 @@ assert.ok(!creditsMarkup.includes('Contact Info')&&!creditsMarkup.includes('Shoe
 for(const route of routes.filter(r=>r!==''))assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('id="film-credits"'));
 console.log('Film credits: all eight headings and 55 name entries, exact order, accessible text, Movie metadata and homepage-only scope passed.');
 
-assert.ok(creditsMarkup.includes('SCENE 03 / THE CREDITS'));
+assert.ok(!creditsMarkup.includes('SCENE 03 / THE CREDITS'));
+assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.film-credits\{max-width:840px;margin:3\.5rem auto;/);

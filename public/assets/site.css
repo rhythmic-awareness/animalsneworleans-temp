@@ -33,7 +33,7 @@ footer{display:grid;grid-template-columns:1fr auto;gap:.5rem;border-top:2px soli
 .gallery-still .gallery-tape{z-index:2}
 
 /* Film credits: readable, selectable typeset text; no invitation or contact data. */
-.film-credits{max-width:840px;margin:3.5rem 0;padding:clamp(1.5rem,5vw,3.5rem);border-top:2px solid var(--red);border-bottom:1px solid var(--line);background:var(--white);box-shadow:5px 5px 0 var(--sand);font-family:"Courier New",Courier,monospace;font-size:clamp(.95rem,1.7vw,1.08rem);color:var(--ink)}
+.film-credits{max-width:840px;margin:3.5rem auto;padding:clamp(1.5rem,5vw,3.5rem);border-top:2px solid var(--red);border-bottom:1px solid var(--line);background:var(--white);box-shadow:5px 5px 0 var(--sand);font-family:"Courier New",Courier,monospace;font-size:clamp(.95rem,1.7vw,1.08rem);color:var(--ink)}
 .film-credits h2{text-align:center;color:var(--red);font-family:inherit;font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:.12em;text-transform:uppercase;margin:0 .0em .45rem;line-height:1.2}
 .credit-film-title{text-align:center;font-weight:700;letter-spacing:.18em;margin:0 0 2.6rem!important}
 .film-credit-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.4rem;align-items:start;padding:1.15rem 0;border-top:1px solid var(--line)}
@@ -42,4 +42,3 @@ footer{display:grid;grid-template-columns:1fr auto;gap:.5rem;border-top:2px soli
 @media(max-width:600px){.film-credit-group{grid-template-columns:1fr;gap:.55rem;text-align:center}.film-credit-group h3{text-align:center}}
 @media print{.film-credits{box-shadow:none;background:#fff;margin:1rem 0;padding:1rem}.film-credit-group{break-inside:avoid-page}}
 
-.film-credits .credit-scene{text-align:center;margin:0 0 1rem}
