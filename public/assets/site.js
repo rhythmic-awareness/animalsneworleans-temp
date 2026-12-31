@@ -35,7 +35,7 @@ if(form) {
   });
 }
 
-for(const invitationTrigger of document.querySelectorAll('.screening-invitation-trigger')){
+for(const invitationTrigger of document.querySelectorAll('.screening-invitation-trigger, .gallery-still[data-invitation-dialog]')){
  const invitationDialog=document.getElementById(invitationTrigger.dataset.invitationDialog);
  if(!invitationDialog || typeof invitationDialog.showModal!=='function')continue;
  invitationTrigger.addEventListener('click',event=>{
