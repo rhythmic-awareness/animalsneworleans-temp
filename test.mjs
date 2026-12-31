@@ -149,16 +149,18 @@ const filmCreditsHtml=fs.readFileSync('public/index.html','utf8');
 const creditsMarkup=filmCreditsHtml.match(/<section class="film-credits"[\s\S]*?<\/section>/)[0];
 assert.ok(filmCreditsHtml.indexOf('Click here to watch the movie')<filmCreditsHtml.indexOf('id="film-credits"'));
 assert.equal(creditGroups.length,8);
-assert.equal(creditGroups.reduce((n,g)=>n+g.names.length,0),55);
+assert.equal(creditGroups.reduce((n,g)=>n+g.names.length,0),56);
 const creditEsc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-assert.equal((creditsMarkup.match(/<li>/g)||[]).length,55);
+assert.equal((creditsMarkup.match(/<li>/g)||[]).length,56);
 let cursor=0;for(const g of creditGroups){const role='<h3>'+creditEsc(g.role)+'</h3>';const ix=creditsMarkup.indexOf(role,cursor);assert.ok(ix>=cursor);cursor=ix+role.length;for(const name of g.names){const entry='<li>'+creditEsc(name)+'</li>';const i=creditsMarkup.indexOf(entry,cursor);assert.ok(i>=cursor);cursor=i+entry.length;}}
 const movie=Array.from(filmCreditsHtml.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),m=>JSON.parse(m[1])).find(s=>s['@type']==='Movie');
 assert.deepEqual(movie.director.map(p=>p.name),creditGroups[0].names);
 assert.deepEqual(movie.producer.map(p=>p.name),creditGroups[1].names);
 assert.ok(!creditsMarkup.includes('Contact Info')&&!creditsMarkup.includes('Shoe Sizes')&&!creditsMarkup.includes('Screening Invite'));
 for(const route of routes.filter(r=>r!==''))assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('id="film-credits"'));
-console.log('Film credits: all eight headings and 55 name entries, exact order, accessible text, Movie metadata and homepage-only scope passed.');
+console.log('Film credits: all eight headings and 56 name entries, exact order, accessible text, Movie metadata and homepage-only scope passed.');
 
 assert.ok(!creditsMarkup.includes('SCENE 03 / THE CREDITS'));
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.film-credits\{max-width:840px;margin:3\.5rem auto;/);
+
+assert.equal(creditGroups.at(-1).names.at(-1),'Full Pack');
