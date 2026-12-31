@@ -169,7 +169,9 @@ assert.ok(home.includes('<title>ANIMALS: A New Orleans Documentary by Benjamin S
 assert.ok(home.includes('name="description" content="ANIMALS is a documentary by Benjamin Simmons about Bally Animals shoes, 1990s New Orleans hip-hop culture, and a journey from New Orleans to Switzerland."'));
 assert.ok(home.includes('property="og:title" content="ANIMALS: A New Orleans Documentary by Benjamin Simmons"'));
 
-assert.ok(home.includes('name="keywords" content="Bally shoes, Bally Animals, Bally Ories,'));
-assert.ok(movie.keywords.includes('Bally Ories'));
+const expectedKeywords=["Bally Animals", "Bally Marina", "Bally Mirage", "Bally Competition", "Bally Uri", "Benjamin Simmons", "New Orleans Hip Hop Culture", "1990s New Orleans", "Fashion film", "Couture", "Luxury brands", "prestige", "status", "upward mobility", "Bally shoes", "ANIMALS New Orleans", "documentary film"];
+assert.ok(home.includes('name="keywords" content="'+expectedKeywords.join(', ')+'"'));
+assert.equal(movie.keywords,expectedKeywords.join(', '));
+assert.ok(!home.includes('Bally Ories'));
 
 assert.ok(home.includes('<h1 class="hero-title">ANIMALS</h1><p class="hero-byline">A film by Benjamin Simmons</p><p class="hero-tagline">'));
