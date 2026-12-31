@@ -2,4 +2,35 @@ document.documentElement.classList.add('js');
 const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#nav');
 toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
 const form=document.querySelector('#contact-form');
-form?.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),subject=encodeURIComponent('ANIMALS website inquiry'),body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));document.querySelector('#form-status').textContent='Opening an email draft. No message has been sent by this website.';location.href='mailto:contact@animalsneworleans.com?subject='+subject+'&body='+body});
+if(form) {
+  const button=form.querySelector('button[type="submit"]');
+  const status=document.querySelector('#form-status');
+  button.disabled=false;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(button.disabled || !form.reportValidity()) return;
+    button.disabled=true;
+    form.setAttribute('aria-busy','true');
+    status.textContent='Sending your message…';
+    const d=new FormData(form);
+    try {
+      const response=await fetch(form.getAttribute('action'),{
+        method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name:d.get('name'),email:d.get('email'),message:d.get('message'),website:d.get('website')||''}),
+        signal:AbortSignal.timeout(12000)
+      });
+      const result=await response.json().catch(()=>null);
+      if(response.ok && result?.ok === true) {
+        status.textContent='Message sent — thank you.';
+        form.reset();
+      } else {
+        status.textContent=result?.error || 'Your message could not be sent. Please email contact@animalsneworleans.com directly.';
+      }
+    } catch {
+      status.textContent='We could not confirm that your message was sent. Please email contact@animalsneworleans.com directly.';
+    } finally {
+      button.disabled=false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+}

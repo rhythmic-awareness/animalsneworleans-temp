@@ -26,3 +26,6 @@ footer{display:grid;grid-template-columns:1fr auto;gap:.5rem;border-top:2px soli
 
 /* Responsive film contact sheet: show the entire supplied still, without captions. */
 .gallery-still{display:flex;align-items:center;justify-content:center;min-height:0;aspect-ratio:16/10;background:var(--paper,#f7f1e3);text-decoration:none}.gallery-still img{width:100%;height:100%;object-fit:contain;display:block}.gallery-still:focus-visible{outline:3px solid var(--red);outline-offset:3px}.gallery-still::before,.gallery-still::after{z-index:1;pointer-events:none}
+
+/* Honeypot: offscreen and excluded from the keyboard tab order. */
+.contact-honeypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}.contact-form button:disabled{opacity:.65;cursor:wait}

@@ -129,3 +129,14 @@ for(const route of routes){
 assert.equal(fs.statSync('public/assets/icon.svg').size,238);
 assert.equal(fs.statSync('public/assets/red-shoe-favicon-512.png').size,91931);
 console.log('Favicon checks passed: red shoe on all pages and original A preserved.');
+
+const contactPage=fs.readFileSync('public/contact/index.html','utf8');
+assert.ok(contactPage.includes('action="/api/contact/"'));
+assert.match(contactPage,/Send message ↗/);
+assert.ok(!contactPage.includes('Open email draft'));
+assert.ok(!contactPage.includes('A website delivery service has not yet been configured.'));
+assert.ok(contactPage.includes('name="website"'));
+assert.ok(!fs.readFileSync('public/assets/site.js','utf8').includes('location.href='));
+for(const route of routes)assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('BREVO_API_KEY'));
+assert.ok(!fs.readFileSync('public/assets/site.js','utf8').includes('BREVO_API_KEY'));
+console.log('Contact form markup, honeypot, browser/server separation and fallback passed.');
