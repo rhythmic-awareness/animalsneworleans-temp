@@ -5,7 +5,7 @@
     [
       "Animals Blanco",
       "T-shirt",
-      "The clean one. The ANIMALS shoe on white — the prestige look, plain and unmistakable.",
+      "ANIMALS documentary logo as first seen in 2018.",
       "https://www.stickermule.com/animalsneworleans/item/21884555?origin=PUBLIC_PROFILE",
       "/assets/shop/animals-blanco.png",
       600,
@@ -14,7 +14,7 @@
     [
       "Red Animals Tee",
       "T-shirt",
-      "The shoe in red, loud the way it was always meant to be. New Orleans color, New Orleans meaning.",
+      "The OG Red Animal.",
       "https://www.stickermule.com/animalsneworleans/item/21225845?origin=PUBLIC_PROFILE",
       "/assets/shop/red-animals-tee.png",
       600,
@@ -23,7 +23,7 @@
     [
       "Red Animals Hoodie",
       "Hoodie",
-      "The shoe, built for the season. Prestige you can pull over your head — upward mobility, worn warm.",
+      "Red Animal hoodie for the winter.",
       "https://www.stickermule.com/animalsneworleans/item/20102554?origin=PUBLIC_PROFILE",
       "/assets/shop/red-animals-hoodie.png",
       600,
@@ -37,6 +37,24 @@
       "/assets/shop/animals-buttons.png",
       553,
       309
+    ],
+    [
+      "Red Animals Hat",
+      "Hat",
+      "OG Red Shoe Hat.",
+      "https://www.stickermule.com/animalsneworleans/item/21982729?origin=PUBLIC_PROFILE",
+      "/assets/shop/red-animals-hat.png",
+      600,
+      440
+    ],
+    [
+      "Animals Original Film Logo",
+      "Hat",
+      "ANIMALS documentary logo hat.",
+      "https://www.stickermule.com/animalsneworleans/item/21982727?origin=PUBLIC_PROFILE",
+      "/assets/shop/animals-original-film-logo-hat.png",
+      600,
+      440
     ]
   ],
   "filmUrl": "https://vimeo.com/417690784",

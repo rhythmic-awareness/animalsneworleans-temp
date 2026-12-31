@@ -60,8 +60,11 @@ assert.equal(fs.statSync('public/assets/animals-shoe-drawing-tshirt.png').size,6
 console.log('Homepage revision checks passed: title, tagline, sole story edit, bridge, two cows, exact supplied shoe file.');
 
 const shop=fs.readFileSync('public/shop/index.html','utf8');
-assert.equal((shop.match(/class="frame product-frame"/g)||[]).length,4);
+assert.equal((shop.match(/class="frame product-frame"/g)||[]).length,6);
+assert.equal(c.products.length,6);
+assert.equal(c.products.filter(p=>p[1]==='Hat').length,2);
 for(const [name,kind,desc,url,image,w,h] of c.products){
+ assert.ok(shop.includes('<p>'+desc.replaceAll('&','&amp;')+'</p>'));
  const escapedUrl=url.replaceAll('&','&amp;');
  assert.ok(shop.includes('href="'+escapedUrl+'"'));
  assert.ok(shop.includes('src="'+image+'"'));
@@ -81,7 +84,7 @@ assert.ok(home.includes('class="watch-frame" href="'+c.filmUrl+'"'));
 for(const route of ['', 'gallery/', 'news-events/']){
   assert.ok(fs.readFileSync('public/'+route+'index.html','utf8').includes('href="'+c.filmUrl+'"'));
 }
-console.log('Four-page checks passed: film and watch links, four authentic product images and destinations, gallery copy, supplied podcast logo.');
+console.log('Four-page checks passed: film and watch links, six authentic product images and destinations, gallery copy, supplied podcast logo.');
 
 const story=film.match(/<div class="film-story">([\s\S]*?)<\/div>/)[1];
 assert.ok(story.startsWith('<p>“So in 2014, I was brainstorming on film projects I wanted to work on.'));
