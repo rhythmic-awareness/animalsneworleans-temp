@@ -41,3 +41,5 @@ footer{display:grid;grid-template-columns:1fr auto;gap:.5rem;border-top:2px soli
 .film-credit-group ul{list-style:none;margin:0;padding:0;line-height:1.5}.film-credit-group li{margin:0 0 .35em;overflow-wrap:anywhere}
 @media(max-width:600px){.film-credit-group{grid-template-columns:1fr;gap:.55rem;text-align:center}.film-credit-group h3{text-align:center}}
 @media print{.film-credits{box-shadow:none;background:#fff;margin:1rem 0;padding:1rem}.film-credit-group{break-inside:avoid-page}}
+
+.film-credits .credit-scene{text-align:center;margin:0 0 1rem}

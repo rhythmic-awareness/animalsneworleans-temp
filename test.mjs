@@ -145,9 +145,9 @@ assert.ok(!fs.readFileSync('public/assets/site.js','utf8').includes('BREVO_API_K
 console.log('Contact form markup, honeypot, browser/server separation and fallback passed.');
 
 const creditGroups=JSON.parse(fs.readFileSync('src/credits.json','utf8'));
-const filmCreditsHtml=fs.readFileSync('public/film/index.html','utf8');
+const filmCreditsHtml=fs.readFileSync('public/index.html','utf8');
 const creditsMarkup=filmCreditsHtml.match(/<section class="film-credits"[\s\S]*?<\/section>/)[0];
-assert.ok(filmCreditsHtml.indexOf('Current version of the film.')<filmCreditsHtml.indexOf('id="film-credits"'));
+assert.ok(filmCreditsHtml.indexOf('Click here to watch the movie')<filmCreditsHtml.indexOf('id="film-credits"'));
 assert.equal(creditGroups.length,8);
 assert.equal(creditGroups.reduce((n,g)=>n+g.names.length,0),55);
 const creditEsc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -157,5 +157,7 @@ const movie=Array.from(filmCreditsHtml.matchAll(/<script type="application\/ld\+
 assert.deepEqual(movie.director.map(p=>p.name),creditGroups[0].names);
 assert.deepEqual(movie.producer.map(p=>p.name),creditGroups[1].names);
 assert.ok(!creditsMarkup.includes('Contact Info')&&!creditsMarkup.includes('Shoe Sizes')&&!creditsMarkup.includes('Screening Invite'));
-for(const route of routes.filter(r=>r!=='film/'))assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('id="film-credits"'));
-console.log('Film credits: all eight headings and 55 name entries, exact order, accessible text, Movie metadata and film-only scope passed.');
+for(const route of routes.filter(r=>r!==''))assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('id="film-credits"'));
+console.log('Film credits: all eight headings and 55 name entries, exact order, accessible text, Movie metadata and homepage-only scope passed.');
+
+assert.ok(creditsMarkup.includes('SCENE 03 / THE CREDITS'));
