@@ -4,4 +4,4 @@ Seven-page static website for [ANIMALS New Orleans](https://www.animalsneworlean
 
 Build with Node.js: npm run build; npm test. To serve the build locally, run npm run dev and open http://localhost:8000. Vercel builds from the repository root and serves public/.
 
-Version 0.4 includes the original ANIMALS logo, updated ANIMALS homepage title, 1991 bridge and owner-provided shoe artwork, indexable story text, sitemap, robots.txt, and placeholders for forthcoming film and gallery material. Website and artwork all rights reserved by their respective owners. The previous holding page is preserved under legacy-holding/ and in Git history.
+Version 0.5 includes the original ANIMALS logo and homepage collage, the director’s story and official film link, May 2028 anniversary recut note, authentic Sticker Mule product images with individual links, gallery information and original white podcast logo. The static HTML is indexable with a sitemap and robots.txt. Website and artwork all rights reserved by their respective owners. The previous holding page is preserved under legacy-holding/ and in Git history.

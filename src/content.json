@@ -5,25 +5,41 @@
     [
       "Animals Blanco",
       "T-shirt",
-      "The clean one. The ANIMALS shoe on white — the prestige look, plain and unmistakable."
+      "The clean one. The ANIMALS shoe on white — the prestige look, plain and unmistakable.",
+      "https://www.stickermule.com/animalsneworleans/item/21884555?origin=PUBLIC_PROFILE",
+      "/assets/shop/animals-blanco.png",
+      600,
+      600
     ],
     [
       "Red Animals Tee",
       "T-shirt",
-      "The shoe in red, loud the way it was always meant to be. New Orleans color, New Orleans meaning."
+      "The shoe in red, loud the way it was always meant to be. New Orleans color, New Orleans meaning.",
+      "https://www.stickermule.com/animalsneworleans/item/21225845?origin=PUBLIC_PROFILE",
+      "/assets/shop/red-animals-tee.png",
+      600,
+      600
     ],
     [
       "Red Animals Hoodie",
       "Hoodie",
-      "The shoe, built for the season. Prestige you can pull over your head — upward mobility, worn warm."
+      "The shoe, built for the season. Prestige you can pull over your head — upward mobility, worn warm.",
+      "https://www.stickermule.com/animalsneworleans/item/20102554?origin=PUBLIC_PROFILE",
+      "/assets/shop/red-animals-hoodie.png",
+      600,
+      600
     ],
     [
       "Animals Buttons",
       "Pack of 10",
-      "Ten buttons, one shoe. Pin the story anywhere — jacket, bag, hat. Somebody special, everywhere you go."
+      "Ten buttons, one shoe. Pin the story anywhere — jacket, bag, hat. Somebody special, everywhere you go.",
+      "https://www.stickermule.com/animalsneworleans/item/2046684?origin=PUBLIC_PROFILE",
+      "/assets/shop/animals-buttons.png",
+      553,
+      309
     ]
   ],
-  "filmUrl": null,
+  "filmUrl": "https://vimeo.com/417690784",
   "storeUrl": "https://www.stickermule.com/animalsneworleans",
   "contact": "contact@animalsneworleans.com"
 }

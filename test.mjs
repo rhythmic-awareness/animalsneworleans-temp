@@ -15,10 +15,13 @@ for(const paragraph of c.film.split(/\n\s*\n/)){
  const plain=paragraph.replaceAll('\n',' ').replaceAll('**','').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  assert.ok(film.replace(/<[^>]+>/g,'').includes(plain),'missing paragraph '+plain.slice(0,30));
 }
-assert.match(film,/Film link awaiting confirmation/);
+assert.match(film,/Current version of the film\./);
+assert.match(film,/10-year anniversary recut coming May 2028\./);
+assert.ok(film.includes('href="'+c.filmUrl+'"'));
+assert.ok(!film.includes('Film link awaiting confirmation'));
 assert.match(fs.readFileSync('public/podcast/index.html','utf8'),/Podcast coming in April 2027\./);
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/prefers-reduced-motion:reduce/);
-console.log('Static checks passed: seven routes, navigation, landmarks, exact film text, pending link, podcast, reduced motion.');
+console.log('Static checks passed: seven routes, navigation, landmarks, exact film text, current link, podcast, reduced motion.');
 
 const origin='https://www.animalsneworleans.com';
 const robots=fs.readFileSync('public/robots.txt','utf8');
@@ -55,3 +58,38 @@ assert.match(home,/class="collage-bridge"/);
 assert.match(home,/href="\/assets\/animals-shoe-drawing-tshirt.png"/);
 assert.equal(fs.statSync('public/assets/animals-shoe-drawing-tshirt.png').size,688076);
 console.log('Homepage revision checks passed: title, tagline, sole story edit, bridge, two cows, exact supplied shoe file.');
+
+const shop=fs.readFileSync('public/shop/index.html','utf8');
+assert.equal((shop.match(/class="frame product-frame"/g)||[]).length,4);
+for(const [name,kind,desc,url,image,w,h] of c.products){
+ const escapedUrl=url.replaceAll('&','&amp;');
+ assert.ok(shop.includes('href="'+escapedUrl+'"'));
+ assert.ok(shop.includes('src="'+image+'"'));
+ assert.ok(fs.statSync('public'+image).size>1000);
+}
+assert.ok(!shop.includes('PRODUCT IMAGE PENDING'));
+const gallery=fs.readFileSync('public/gallery/index.html','utf8');
+assert.match(gallery,/<h1 class="cut-title">Gallery: Stills from the film<\/h1>/);
+assert.match(gallery,/The shoe, the city and the story in pictures\./);
+assert.match(gallery,/Personal use is free; commercial use requires crediting the director and the name of the film, ANIMALS\./);
+assert.ok(!gallery.includes('OWNER PHOTOGRAPH TO COME'));
+const podcast=fs.readFileSync('public/podcast/index.html','utf8');
+assert.ok(podcast.includes('src="/assets/animals-logo-white-cutout.png"'));
+assert.ok(!podcast.includes('<span>ANML</span>'));
+assert.equal(fs.statSync('public/assets/animals-logo-white-cutout.png').size,24538);
+assert.ok(home.includes('class="watch-frame" href="'+c.filmUrl+'"'));
+for(const route of ['', 'gallery/', 'news-events/']){
+  assert.ok(fs.readFileSync('public/'+route+'index.html','utf8').includes('href="'+c.filmUrl+'"'));
+}
+console.log('Four-page checks passed: film and watch links, four authentic product images and destinations, gallery copy, supplied podcast logo.');
+
+const story=film.match(/<div class="film-story">([\s\S]*?)<\/div>/)[1];
+assert.ok(story.startsWith('<p>“So in 2014, I was brainstorming on film projects I wanted to work on.'));
+assert.ok(story.endsWith('they didn\'t know what was going on behind the scenes.”</p>'));
+assert.match(film,/<p class="lead">Dictated by the director\.<\/p>/);
+assert.equal(story.match(/<p>/g).length,c.film.split(/\n\s*\n/).length);
+assert.equal(story.match(/“/g).length,1);
+assert.equal(story.match(/”/g).length,1);
+assert.ok(!story.includes('10-year anniversary recut'));
+assert.ok(!story.includes('Current version of the film'));
+console.log('Film quotation boundary checks passed; original story text and paragraph count preserved.');
