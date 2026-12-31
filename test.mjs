@@ -143,3 +143,19 @@ assert.ok(!fs.readFileSync('public/assets/site.js','utf8').includes('location.hr
 for(const route of routes)assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('BREVO_API_KEY'));
 assert.ok(!fs.readFileSync('public/assets/site.js','utf8').includes('BREVO_API_KEY'));
 console.log('Contact form markup, honeypot, browser/server separation and fallback passed.');
+
+const creditGroups=JSON.parse(fs.readFileSync('src/credits.json','utf8'));
+const filmCreditsHtml=fs.readFileSync('public/film/index.html','utf8');
+const creditsMarkup=filmCreditsHtml.match(/<section class="film-credits"[\s\S]*?<\/section>/)[0];
+assert.ok(filmCreditsHtml.indexOf('Current version of the film.')<filmCreditsHtml.indexOf('id="film-credits"'));
+assert.equal(creditGroups.length,8);
+assert.equal(creditGroups.reduce((n,g)=>n+g.names.length,0),55);
+const creditEsc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+assert.equal((creditsMarkup.match(/<li>/g)||[]).length,55);
+let cursor=0;for(const g of creditGroups){const role='<h3>'+creditEsc(g.role)+'</h3>';const ix=creditsMarkup.indexOf(role,cursor);assert.ok(ix>=cursor);cursor=ix+role.length;for(const name of g.names){const entry='<li>'+creditEsc(name)+'</li>';const i=creditsMarkup.indexOf(entry,cursor);assert.ok(i>=cursor);cursor=i+entry.length;}}
+const movie=Array.from(filmCreditsHtml.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),m=>JSON.parse(m[1])).find(s=>s['@type']==='Movie');
+assert.deepEqual(movie.director.map(p=>p.name),creditGroups[0].names);
+assert.deepEqual(movie.producer.map(p=>p.name),creditGroups[1].names);
+assert.ok(!creditsMarkup.includes('Contact Info')&&!creditsMarkup.includes('Shoe Sizes')&&!creditsMarkup.includes('Screening Invite'));
+for(const route of routes.filter(r=>r!=='film/'))assert.ok(!fs.readFileSync('public/'+route+'index.html','utf8').includes('id="film-credits"'));
+console.log('Film credits: all eight headings and 55 name entries, exact order, accessible text, Movie metadata and film-only scope passed.');
