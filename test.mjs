@@ -43,3 +43,15 @@ for(const route of routes){
 }
 assert.ok(fs.statSync('public/assets/animals-logo.png').size===25722);
 console.log('Owner logo checks passed on all seven headers and footers.');
+
+const home=fs.readFileSync('public/index.html','utf8');
+assert.match(home,/<h1 class="hero-title">ANIMALS<\/h1>/);
+assert.match(home,/<p class="hero-tagline">The <span>Impossible<\/span> Possible<\/p>/);
+assert.match(home,/The Animals film project started in 2014 and had its culmination in 2018\./);
+assert.ok(!home.includes('This film project started in 2014'));
+assert.ok(!home.includes('A SHOE. A CITY.'));
+assert.equal((home.match(/class="swiss-cow"/g)||[]).length,2);
+assert.match(home,/class="collage-bridge"/);
+assert.match(home,/href="\/assets\/animals-shoe-drawing-tshirt.png"/);
+assert.equal(fs.statSync('public/assets/animals-shoe-drawing-tshirt.png').size,688076);
+console.log('Homepage revision checks passed: title, tagline, sole story edit, bridge, two cows, exact supplied shoe file.');
