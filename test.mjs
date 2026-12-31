@@ -181,3 +181,5 @@ assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.brand span\{mar
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.footer-brand span\{width:172px;max-width:100%;text-align:center\}/);
 
 assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<h2>Events</h2><p>May 3rd, 2018: The original screening at the Orpheum Theater</p>'));
+
+assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<p>May 3rd, 2018: The original screening at the Orpheum Theater</p><p>April 16th, 2019: Complimentary screening of ANIMALS at On the Bac by Lac, 8 PM</p>'));
