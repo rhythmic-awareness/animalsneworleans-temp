@@ -107,6 +107,7 @@ assert.equal(stills.length,16);
 assert.equal(new Set(stills.map(x=>x.src)).size,16);
 assert.equal((gallery.match(/class="frame gallery-still"/g)||[]).length,16);
 assert.equal((gallery.match(/class="gallery-tape" aria-hidden="true"/g)||[]).length,16);
+assert.match(fs.readFileSync("public/assets/site.css","utf8"),/\.gallery-still img\{width:100%;height:100%;object-fit:cover;display:block\}/);
 assert.match(fs.readFileSync("public/assets/site.css","utf8"),/\.paper-card::after,\.gallery-still \.gallery-tape\{/);
 for(const {src,width,height,alt} of stills){
  assert.ok(gallery.includes('href="'+src+'"'));
