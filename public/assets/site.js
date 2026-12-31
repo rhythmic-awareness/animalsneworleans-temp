@@ -34,3 +34,15 @@ if(form) {
     }
   });
 }
+
+const invitationTrigger=document.querySelector('.screening-invitation-trigger');
+const invitationDialog=document.querySelector('#screening-invitation-dialog');
+if(invitationTrigger && invitationDialog && typeof invitationDialog.showModal==='function'){
+ invitationTrigger.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+   event.preventDefault();
+   if(!invitationDialog.open)invitationDialog.showModal();
+ });
+ invitationDialog.addEventListener('click',event=>{if(event.target===invitationDialog)invitationDialog.close()});
+ invitationDialog.addEventListener('close',()=>invitationTrigger.focus());
+}
