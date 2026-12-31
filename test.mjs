@@ -111,10 +111,14 @@ assert.equal((gallery.match(/class="screening-invitation-dialog gallery-image-di
 for(let n=1;n<=16;n++){assert.ok(gallery.includes('data-invitation-dialog="gallery-image-'+n+'"'));assert.ok(gallery.includes('<dialog id="gallery-image-'+n+'"'));}
 assert.match(fs.readFileSync("public/assets/site.css","utf8"),/\.gallery-still img\{width:100%;height:100%;object-fit:cover;display:block\}/);
 assert.match(fs.readFileSync("public/assets/site.css","utf8"),/\.paper-card::after,\.gallery-still \.gallery-tape\{/);
-for(const {src,width,height,alt} of stills){
+for(const {src,width,height,alt,title,keywords,links=[]} of stills){
+ const htmlEsc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ assert.ok(title && keywords.includes(title));
+ assert.ok(gallery.includes('<h3 id="gallery-image-'+(stills.findIndex(x=>x.src===src)+1)+'-title">'+htmlEsc(title)+'</h3>'));
+ for(const link of links)assert.ok(gallery.includes('href="'+htmlEsc(link.url)+'" target="_blank" rel="noopener noreferrer"'));
  assert.ok(gallery.includes('href="'+src+'"'));
  assert.ok(gallery.includes('src="'+src+'"'));
- assert.ok(gallery.includes('alt="'+alt+'"'));
+ assert.ok(gallery.includes('alt="'+htmlEsc(alt)+'"'));
  assert.ok(width>0&&height>0);
  assert.ok(fs.statSync('public'+src).size>1000);
 }
@@ -123,7 +127,10 @@ for(const route of routes){
  assert.equal((html.match(/© 2027 ANIMALS<\/p>/g)||[]).length,1);
  assert.ok(!html.includes('© 2026 ANIMALS'));
 }
-console.log('Gallery stills and exact 2027 footer passed on all seven routes.');
+const imageSchema=Array.from(gallery.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)).map(m=>JSON.parse(m[1])).find(x=>x['@type']==='ImageGallery');
+assert.equal(imageSchema.associatedMedia.length,16);
+for(let i=0;i<16;i++){assert.equal(imageSchema.associatedMedia[i].name,stills[i].title);assert.equal(imageSchema.associatedMedia[i].keywords,stills[i].keywords.join(', '));}
+console.log('Gallery titles, keywords, profile links and exact 2027 footer passed.');
 
 for(const route of routes){
  const html=fs.readFileSync('public/'+route+'index.html','utf8');

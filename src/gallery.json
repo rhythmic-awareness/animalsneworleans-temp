@@ -3,96 +3,322 @@
     "src": "/assets/gallery/secondline-queen.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Costumed second-line dancers in a New Orleans street parade"
+    "alt": "Second Line Queens at a Second Line — Costumed second-line dancers in a New Orleans street parade",
+    "title": "Second Line Queens at a Second Line",
+    "keywords": [
+      "Second Line Queens at a Second Line",
+      "Second Line Queens",
+      "Second Line Queen on Second Line Sunday",
+      "Second Line Sunday",
+      "New Orleans second line",
+      "New Orleans culture",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/pink-soldiers.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Pink shoes among people gathered in the street"
+    "alt": "Pink Soldiers at the Second Line — Pink shoes among people gathered in the street",
+    "title": "Pink Soldiers at the Second Line",
+    "keywords": [
+      "Pink Soldiers at the Second Line",
+      "Pink Soldiers",
+      "pink Bally shoes",
+      "Bally Animals",
+      "New Orleans second line",
+      "New Orleans fashion",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/96-impala.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Low-angle shot of a dark car in a New Orleans street"
+    "alt": "96 Impala on Washington Avenue — Low-angle shot of a dark car in a New Orleans street",
+    "title": "96 Impala on Washington Avenue",
+    "keywords": [
+      "96 Impala on Washington Avenue",
+      "1996 Impala",
+      "1996 Chevrolet Impala",
+      "Washington Avenue",
+      "New Orleans car culture",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/bike-cloud.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Motorcycle rider amid a cloud of smoke"
+    "alt": "Motorbike Boy Kicking Up Dust — Motorcycle rider amid a cloud of smoke",
+    "title": "Motorbike Boy Kicking Up Dust",
+    "keywords": [
+      "Motorbike Boy Kicking Up Dust",
+      "Motorbike Boys",
+      "Washington Avenue",
+      "New Orleans",
+      "motorbike",
+      "motorcycle",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/doug-e-fresh-ohmygod-id-5418.webp",
     "width": 600,
     "height": 595,
-    "alt": "Doug E. Fresh and the Get Fresh Crew album artwork"
+    "alt": "Doug E. Fresh & The Get Fresh Crew — Oh, My God! — Doug E. Fresh and the Get Fresh Crew album artwork",
+    "title": "Doug E. Fresh & The Get Fresh Crew — Oh, My God!",
+    "keywords": [
+      "Doug E. Fresh & The Get Fresh Crew — Oh, My God!",
+      "Doug E. Fresh",
+      "Get Fresh Crew",
+      "Oh, My God!",
+      "July 7, 1986",
+      "1986",
+      "hip-hop album artwork",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/klc.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject seated in a recording studio"
+    "alt": "KLC the Drum Major of the Medicine Men — Interview subject seated in a recording studio",
+    "title": "KLC the Drum Major of the Medicine Men",
+    "keywords": [
+      "KLC the Drum Major of the Medicine Men",
+      "KLC the Drum Major",
+      "DJ KLC",
+      "Beats by the Pound",
+      "Medicine Men",
+      "No Limit Records",
+      "New Orleans hip-hop",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/shantrelle.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Woman holding a shoe during an interview"
+    "alt": "Shantrelle Showing Off Her Bone White Animals — Woman holding a shoe during an interview",
+    "title": "Shantrelle Showing Off Her Bone White Animals",
+    "keywords": [
+      "Shantrelle Showing Off Her Bone White Animals",
+      "Shantrelle Lewis of New Orleans",
+      "Shantrelle P. Lewis",
+      "bone white Bally Animals",
+      "Bally shoes",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ],
+    "links": [
+      {
+        "label": "Shantrelle P. Lewis on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shantrelle_P._Lewis"
+      }
+    ]
   },
   {
     "src": "/assets/gallery/lil-ya.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject smiling in a living room"
+    "alt": "Lil Ya of UNLV — Interview subject smiling in a living room",
+    "title": "Lil Ya of UNLV",
+    "keywords": [
+      "Lil Ya of UNLV",
+      "Lil Ya",
+      "UNLV",
+      "New Orleans hip-hop",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/terry-t.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject in a blue shirt in a recording studio"
+    "alt": "Terry T of Big Boy Records — Interview subject in a blue shirt in a recording studio",
+    "title": "Terry T of Big Boy Records",
+    "keywords": [
+      "Terry T of Big Boy Records",
+      "Terry T",
+      "Big Boy Records",
+      "New Orleans hip-hop",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/kenny-rube.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject in front of a shoe display"
+    "alt": "Kenny Rubenstein of Rubenstein Brothers on Canal Street — Interview subject in front of a shoe display",
+    "title": "Kenny Rubenstein of Rubenstein Brothers on Canal Street",
+    "keywords": [
+      "Kenny Rubenstein of Rubenstein Brothers on Canal Street",
+      "Kenny Rubenstein",
+      "Rubenstein Brothers",
+      "Rubensteins",
+      "Canal Street",
+      "St. Charles Avenue",
+      "New Orleans",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ],
+    "links": [
+      {
+        "label": "View Rubensteins on Google Maps",
+        "url": "https://www.google.com/maps/search/?api=1&query=Rubensteins%20102%20St%20Charles%20Avenue%20New%20Orleans%20LA"
+      }
+    ]
   },
   {
     "src": "/assets/gallery/stunna.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject wearing sunglasses in a green-lit room"
+    "alt": "Stunna from the 17th — Interview subject wearing sunglasses in a green-lit room",
+    "title": "Stunna from the 17th",
+    "keywords": [
+      "Stunna from the 17th",
+      "Stunna",
+      "17th Ward",
+      "Hollygrove",
+      "Pigeon Town",
+      "the Graveyard",
+      "Gert Town",
+      "New Orleans",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/donb-instagram.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject in a knit cap in front of a collage wall"
+    "alt": "Don B Interview — Interview subject in a knit cap in front of a collage wall",
+    "title": "Don B Interview",
+    "keywords": [
+      "Don B Interview",
+      "Don B",
+      "Don Bartholomew",
+      "Dave Bartholomew",
+      "Dave Bartholomew’s son",
+      "New Orleans music producer",
+      "Hitts Studio",
+      "BangnWorld",
+      "Bartholomew Boyz Productions",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ]
   },
   {
     "src": "/assets/gallery/tara-bambino2.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Interview subject seated near large windows"
+    "alt": "Tyra Barabino Interview — Interview subject seated near large windows",
+    "title": "Tyra Barabino Interview",
+    "keywords": [
+      "Tyra Barabino Interview",
+      "Tyra Barabino",
+      "Tyra Barabino-Baker",
+      "New Orleans",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ],
+    "links": [
+      {
+        "label": "Tyra Barabino on IMDb",
+        "url": "https://www.imdb.com/name/nm7183959/"
+      },
+      {
+        "label": "Tyra Barabino on Prime Video",
+        "url": "https://www.amazon.com/prime-video/actor/Tyra-Barabino/amzn1.dv.gti.495fe1ed-5f85-49cb-94d7-50f4aabe13c9/"
+      }
+    ]
   },
   {
     "src": "/assets/gallery/img-4165.webp",
     "width": 1920,
     "height": 1920,
-    "alt": "Photograph of printed archival album and group imagery"
+    "alt": "Shantrelle and Her People at a Dance — Photograph of printed archival album and group imagery",
+    "title": "Shantrelle and Her People at a Dance",
+    "keywords": [
+      "Shantrelle and Her People at a Dance",
+      "Shantrelle Lewis",
+      "Shantrelle P. Lewis",
+      "archival photograph",
+      "New Orleans culture",
+      "throwback photo",
+      "dance",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ],
+    "links": [
+      {
+        "label": "Shantrelle P. Lewis on Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shantrelle_P._Lewis"
+      }
+    ]
   },
   {
     "src": "/assets/gallery/bustdown-front-cover.webp",
     "width": 355,
     "height": 355,
-    "alt": "Bust Down illustrated album artwork"
+    "alt": "Bust Down Illustrated Album Artwork — Bust Down illustrated album artwork",
+    "title": "Bust Down Illustrated Album Artwork",
+    "keywords": [
+      "Bust Down Illustrated Album Artwork",
+      "Bust Down",
+      "Bustdown",
+      "John Bickham Jr.",
+      "Nasty Bitch, Chapter 1",
+      "December 13, 1991",
+      "1991",
+      "New Orleans hip-hop",
+      "Putcha Ballys On",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ],
+    "links": [
+      {
+        "label": "Bust Down on Apple Music",
+        "url": "https://music.apple.com/us/artist/bust-down/77692756"
+      },
+      {
+        "label": "John Bickham Jr. on Discogs",
+        "url": "https://www.discogs.com/artist/382333-John-Bickham-Jr"
+      }
+    ]
   },
   {
     "src": "/assets/gallery/9-1991-img-2306.webp",
     "width": 640,
     "height": 480,
-    "alt": "Original red Animals shoe photographed in profile"
+    "alt": "Original Bally Archives Photo of a Suede Red Bally Animal Shoe — Original red Animals shoe photographed in profile",
+    "title": "Original Bally Archives Photo of a Suede Red Bally Animal Shoe",
+    "keywords": [
+      "Original Bally Archives Photo of a Suede Red Bally Animal Shoe",
+      "Bally Archives",
+      "red suede Bally Animals",
+      "Bally shoes",
+      "Ballyana Museum",
+      "Schönenwerd",
+      "Switzerland",
+      "Swiss luxury footwear",
+      "ANIMALS documentary",
+      "Benjamin Simmons"
+    ],
+    "links": [
+      {
+        "label": "Ballyana Museum",
+        "url": "https://www.ballyana.ch/"
+      }
+    ]
   }
 ]

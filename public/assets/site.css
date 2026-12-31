@@ -56,3 +56,5 @@ footer{display:grid;grid-template-columns:1fr auto;gap:.5rem;border-top:2px soli
 .screening-invitation-dialog>img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(88vh - 5rem);object-fit:contain;margin:auto}
 .invitation-archive-note{font-size:.8rem;text-align:center;margin:.5rem 0 0}
 @media(max-width:520px){.screening-invitation-row{grid-template-columns:1fr;gap:.3rem}.screening-invitation-trigger{justify-self:start}}
+
+.gallery-image-links{font-size:.88rem;margin:0 0 .6rem;line-height:1.5}.gallery-image-links a{display:inline-block}.gallery-image-dialog:has(.gallery-image-links)>img{max-height:calc(88vh - 8rem)}
