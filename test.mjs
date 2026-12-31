@@ -179,3 +179,5 @@ assert.ok(home.includes('<h1 class="hero-title">ANIMALS</h1><p class="hero-bylin
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.brand span\{margin-top:4px;letter-spacing:\.25em;text-align:center\}/);
 
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.footer-brand span\{width:172px;max-width:100%;text-align:center\}/);
+
+assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<h2>Events</h2><p>May 3rd, 2018: The original screening at the Orpheum Theater</p>'));
