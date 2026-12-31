@@ -119,3 +119,13 @@ for(const route of routes){
  assert.ok(!html.includes('© 2026 ANIMALS'));
 }
 console.log('Gallery stills and exact 2027 footer passed on all seven routes.');
+
+for(const route of routes){
+ const html=fs.readFileSync('public/'+route+'index.html','utf8');
+ assert.ok(html.includes('href="/assets/red-shoe-favicon-512.png"'));
+ assert.ok(html.includes('href="/favicon.ico"'));
+ assert.ok(!html.includes('href="/assets/icon.svg"'));
+}
+assert.equal(fs.statSync('public/assets/icon.svg').size,238);
+assert.equal(fs.statSync('public/assets/red-shoe-favicon-512.png').size,91931);
+console.log('Favicon checks passed: red shoe on all pages and original A preserved.');
