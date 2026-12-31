@@ -171,3 +171,5 @@ assert.ok(home.includes('property="og:title" content="ANIMALS: A New Orleans Doc
 
 assert.ok(home.includes('name="keywords" content="Bally shoes, Bally Animals, Bally Ories,'));
 assert.ok(movie.keywords.includes('Bally Ories'));
+
+assert.ok(home.includes('<h1 class="hero-title">ANIMALS</h1><p class="hero-byline">A film by Benjamin Simmons</p><p class="hero-tagline">'));
