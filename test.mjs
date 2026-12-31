@@ -101,3 +101,21 @@ assert.ok(!home.includes('STILL PENDING'));
 assert.ok(home.includes('Click here to watch the movie'));
 assert.equal(fs.statSync('public/assets/animals-white-shoe.jpg').size,2460577);
 console.log('Homepage film-frame photo and watch link checks passed.');
+
+const stills=JSON.parse(fs.readFileSync('src/gallery.json','utf8'));
+assert.equal(stills.length,16);
+assert.equal(new Set(stills.map(x=>x.src)).size,16);
+assert.equal((gallery.match(/class="frame gallery-still"/g)||[]).length,16);
+for(const {src,width,height,alt} of stills){
+ assert.ok(gallery.includes('href="'+src+'"'));
+ assert.ok(gallery.includes('src="'+src+'"'));
+ assert.ok(gallery.includes('alt="'+alt+'"'));
+ assert.ok(width>0&&height>0);
+ assert.ok(fs.statSync('public'+src).size>1000);
+}
+for(const route of routes){
+ const html=fs.readFileSync('public/'+route+'index.html','utf8');
+ assert.equal((html.match(/© 2027 ANIMALS<\/p>/g)||[]).length,1);
+ assert.ok(!html.includes('© 2026 ANIMALS'));
+}
+console.log('Gallery stills and exact 2027 footer passed on all seven routes.');
