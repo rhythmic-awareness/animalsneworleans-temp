@@ -180,9 +180,9 @@ assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.brand span\{mar
 
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.footer-brand span\{width:172px;max-width:100%;text-align:center\}/);
 
-assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<h2>Events</h2><p>May 3rd, 2018: The original screening at the Orpheum Theater</p>'));
+assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<h2>Events</h2><div class="screening-invitation-row"><p>May 3rd, 2018: The original screening at the Orpheum Theater</p>'));
 
-assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<p>May 3rd, 2018: The original screening at the Orpheum Theater</p><div class="screening-invitation-row"><p>April 16th, 2019: Complimentary screening of ANIMALS at On the Bac by Lac, 8 PM</p>'));
+assert.ok(fs.readFileSync('public/news-events/index.html','utf8').includes('<div class="screening-invitation-row"><p>April 16th, 2019: Complimentary screening of ANIMALS at On the Bac by Lac, 8 PM</p>'));
 
 const newsInvitation=fs.readFileSync('public/news-events/index.html','utf8');
 assert.ok(newsInvitation.includes('class="screening-invitation-trigger" href="/assets/animals-screening-invitation.jpg"'));
@@ -190,3 +190,9 @@ assert.ok(newsInvitation.includes('<dialog id="screening-invitation-dialog"'));
 assert.ok(newsInvitation.includes('this screening has passed.'));
 assert.equal(fs.statSync('public/assets/animals-screening-invitation.jpg').size,294838);
 assert.match(fs.readFileSync('public/assets/site.js','utf8'),/invitationDialog\.showModal\(\)/);
+
+assert.ok(newsInvitation.includes('id="orpheum-invitation-dialog"'));
+assert.ok(newsInvitation.includes('data-invitation-dialog="orpheum-invitation-dialog"'));
+assert.ok(newsInvitation.includes('data-invitation-dialog="screening-invitation-dialog"'));
+assert.equal(fs.statSync('public/assets/animals-orpheum-invitation-2018.jpg').size,57705);
+assert.equal((newsInvitation.match(/class="screening-invitation-trigger"/g)||[]).length,2);
