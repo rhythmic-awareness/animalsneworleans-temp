@@ -164,3 +164,10 @@ assert.ok(!creditsMarkup.includes('SCENE 03 / THE CREDITS'));
 assert.match(fs.readFileSync('public/assets/site.css','utf8'),/\.film-credits\{max-width:840px;margin:3\.5rem auto;/);
 
 assert.equal(creditGroups.at(-1).names.at(-1),'Full Pack');
+
+assert.ok(home.includes('<title>ANIMALS: A New Orleans Documentary by Benjamin Simmons</title>'));
+assert.ok(home.includes('name="description" content="ANIMALS is a documentary by Benjamin Simmons about Bally Animals shoes, 1990s New Orleans hip-hop culture, and a journey from New Orleans to Switzerland."'));
+assert.ok(home.includes('property="og:title" content="ANIMALS: A New Orleans Documentary by Benjamin Simmons"'));
+
+assert.ok(home.includes('name="keywords" content="Bally shoes, Bally Animals, Bally Ories,'));
+assert.ok(movie.keywords.includes('Bally Ories'));
